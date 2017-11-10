@@ -7,6 +7,9 @@ Contiene los archivos .ps1 que con las funciones del módulo. Se debe tener un a
 ### Carpeta Installer
 Contiene los scripts que generan de forma automática el archivo contenedor del módulo (.nupkg) que se puede publicar en un repositorio de NuGet como ProGet. 
 
+### Carpeta Pester
+Contiene los scripts que se utilizan para probar la funcionalidad del módulo.
+
 Una vez que finalice la implementación del módulo, ejecute el script `Installer\Create-Installer.ps1` para generar el archivo instalador del módulo. Este script asignará de forma dinámica un número de versión al módulo, manteniendo los valores establecidos en el archivo psd1 del módulo bajo la llave `ModuleVersion`. El script toma del archivo psd1 los valores de **Major** y **Minor** bajo la llave `ModuleVersion` y dinámicamente establece los valores de **Build** y **Revision** a partir de la fecha del sistema. Recuerde  que un número de versión está compuesto de 4 partes así: `Major.Minor.Build.Revision` [Vea System.Version](https://goo.gl/U9H3xQ). Puede ejecutar el archivo `Installer\Create-Installer.ps1` tantas veces como sea necesario para generar el instalador.
 
 Una vez que finalice la implementación del módulo, ejecute el script `Installer\Get-FunctionsToExport.ps1` para generar el listado de las funciones que se deben exportar como públicas en el módulo [Vea Export-ModuleMember](https://goo.gl/qMH3T9). El resultado de la ejecución deberá colocarlo en el archivo psd1 del módulo bajo la clave `FunctionsToExport`. Puede enviar la salida generada directamente al portapapeles con el siguiente comando:
