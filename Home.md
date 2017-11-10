@@ -4,11 +4,11 @@ Contiene los archivos .md, con la documentación que se genera automáticamente 
 ### Carpeta Functions
 Contiene los archivos .ps1 que con las funciones del módulo. Se debe tener un archivo ps1 por función, y el nombre del archivo debe corresponder con el nombre de la función (sin la extensión). Por ejemplo, si tiene una función `Get-MyData`, esta función debe estar en un archivo con el nombre `Functions\Get-MyData.ps1` (la generación del instalador (más adelante), expondrá de forma automática esta función, a menos que coloque el nombre de la misma en el archivo `Private-Functions.txt`
 
-### Carpeta Installer
-Contiene los scripts que generan de forma automática el archivo contenedor del módulo (.nupkg) que se puede publicar en un repositorio de NuGet como ProGet. 
-
 ### Carpeta Pester
 Contiene los scripts que se utilizan para probar la funcionalidad del módulo.
+
+### Carpeta Installer
+Contiene los scripts que generan de forma automática el archivo contenedor del módulo (.nupkg) que se puede publicar en un repositorio de NuGet como ProGet. 
 
 Una vez que finalice la implementación del módulo, ejecute el script `Installer\Create-Installer.ps1` para generar el archivo instalador del módulo. Este script asignará de forma dinámica un número de versión al módulo, manteniendo los valores establecidos en el archivo psd1 del módulo bajo la llave `ModuleVersion`. El script toma del archivo psd1 los valores de **Major** y **Minor** bajo la llave `ModuleVersion` y dinámicamente establece los valores de **Build** y **Revision** a partir de la fecha del sistema. Recuerde  que un número de versión está compuesto de 4 partes así: `Major.Minor.Build.Revision` [Vea System.Version](https://goo.gl/U9H3xQ). Puede ejecutar el archivo `Installer\Create-Installer.ps1` tantas veces como sea necesario para generar el instalador.
 
