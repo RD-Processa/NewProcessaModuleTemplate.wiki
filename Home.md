@@ -26,6 +26,9 @@ Contiene el archivo de recursos del módulo donde se deben colocar en formato `K
 ### Carpeta SQLScripts
 Si el módulo se conecta a una base de datos de SQL, en esta carpeta se deben colocar los archivos con extensión .sql donde se encuentran las instrucciones de T/SQL para enviar al motor. El nombre del archivo sql debe ser el mismo que el nombre del archivo ps1 desde donde se hace uso.
 
+### Carpeta SQLScripts\Schema
+Si el módulo utiliza una base de datos de SQLite, coloque en esta carpeta los scripts de creación de objetos de la base de datos utilizando un nombre de versión valido como 01.00.00.sql. El módulo se encargará de ejecutarlos y mantener actualizado el esquema.
+
 ### Archivo Config.psd1
 Deje en este archivo aquellos valores de configuración que generalmente no cambian o que no se quiere que el usuario final los modifique. La finalidad de este archivo es facilitar los cambios en la configuración del módulo a través de scripts especializados creados específicamente para cambiar estos valores. 
 
